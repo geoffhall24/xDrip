@@ -3,8 +3,8 @@
     android:id="@+id/xDripWidgetExtended"
     android:layout_width="wrap_content"
     android:layout_height="wrap_content"
-    android:orientation="vertical"
-    android:background="#B3000000">
+    android:background="@drawable/bg_widget_rounded"
+    android:orientation="vertical">
 
     <!-- Top half: standard widget content -->
     <FrameLayout
@@ -28,13 +28,14 @@
             android:layout_gravity="center_vertical"
             android:orientation="vertical"
             android:paddingBottom="10dp"
-            android:paddingEnd="5dp"
-            android:paddingStart="5dp"
-            android:paddingTop="2dp">
+            android:paddingEnd="10dp"
+            android:paddingStart="10dp"
+            android:paddingTop="6dp">
 
             <LinearLayout
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:gravity="center_vertical"
                 android:orientation="horizontal">
 
                 <TextView
@@ -42,38 +43,39 @@
                     android:layout_width="wrap_content"
                     android:layout_height="fill_parent"
                     android:layout_gravity="center"
-                    android:layout_marginTop="-5dp"
+                    android:layout_marginTop="-4dp"
+                    android:fontFamily="sans-serif-medium"
                     android:text="---"
-                    android:textColor="#ffffff"
-                    android:textSize="55sp" />
+                    android:textColor="@color/text_primary"
+                    android:textSize="54sp" />
 
                 <LinearLayout
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:orientation="vertical"
                     android:paddingEnd="0dp"
-                    android:paddingStart="0dp">
+                    android:paddingStart="4dp">
 
                     <TextView
                         android:id="@+id/widgetArrow"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
-                        android:layout_marginBottom="-5dp"
+                        android:layout_marginBottom="-4dp"
                         android:layout_marginTop="-2dp"
-                        android:paddingBottom="-2dp"
                         android:text="--"
-                        android:textColor="#ffffff"
-                        android:textSize="37sp" />
+                        android:textColor="@color/accent_primary"
+                        android:textSize="36sp" />
 
                     <TextView
                         android:id="@+id/widgetDelta"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
                         android:layout_gravity="center_horizontal"
+                        android:fontFamily="sans-serif-medium"
                         android:text="-- mgdl"
-                        android:textColor="#ffffff"
-                        android:textSize="10sp" />
+                        android:textColor="@color/text_secondary"
+                        android:textSize="11sp" />
                 </LinearLayout>
 
             </LinearLayout>
@@ -84,7 +86,7 @@
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
                 android:text="--- minutes ago"
-                android:textColor="#ffffff"
+                android:textColor="@color/text_secondary"
                 android:textSize="10sp" />
 
             <TextView
@@ -92,9 +94,10 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
+                android:fontFamily="sans-serif-medium"
                 android:text="---"
-                android:textColor="#ffffff"
-                android:textSize="13sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="12sp" />
         </LinearLayout>
     </FrameLayout>
 
@@ -102,10 +105,10 @@
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
         android:gravity="start"
-        android:paddingBottom="8dp"
-        android:paddingStart="8dp"
+        android:orientation="vertical"
+        android:paddingBottom="10dp"
+        android:paddingStart="10dp"
         android:paddingTop="4dp">
 
         <!-- 7-day average -->
@@ -117,16 +120,18 @@
                 android:id="@+id/widgetAvg7d"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
+                android:layout_marginStart="20dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="--"
-                android:textColor="#ffffff"
-                android:textSize="28sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="26sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="7d"
-                android:textColor="#aaaaaa"
+                android:textColor="@color/accent_primary"
                 android:textSize="10sp" />
 
             <TextView
@@ -135,29 +140,32 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="68dp"
                 android:text="→"
-                android:textColor="#aaaaaa"
-                android:textSize="24sp" />
+                android:textColor="@color/text_secondary"
+                android:textSize="22sp" />
         </FrameLayout>
 
         <!-- 30-day average -->
         <FrameLayout
             android:layout_width="wrap_content"
-            android:layout_height="wrap_content">
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp">
 
             <TextView
                 android:id="@+id/widgetAvg30d"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="18dp"
+                android:layout_marginStart="20dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="--"
-                android:textColor="#ffffff"
-                android:textSize="28sp" />
+                android:textColor="@color/text_primary"
+                android:textSize="26sp" />
 
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
                 android:text="30d"
-                android:textColor="#aaaaaa"
+                android:textColor="@color/accent_primary"
                 android:textSize="10sp" />
 
             <TextView
@@ -166,8 +174,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginStart="68dp"
                 android:text="→"
-                android:textColor="#aaaaaa"
-                android:textSize="24sp" />
+                android:textColor="@color/text_secondary"
+                android:textSize="22sp" />
         </FrameLayout>
     </LinearLayout>
 </LinearLayout>

@@ -1,14 +1,48 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="percentile_outer">#005882</color>
-    <color name="percentile_inner">#2d95c2</color>
-    <color name="percentile_median">#bce6ff</color>
+    <!-- Modern Deep Slate Dark + Medical Cyan Design System -->
+    <color name="bg_canvas">#0B111A</color>
+    <color name="bg_canvas_top">#0F1726</color>
+    <color name="bg_surface">#131C2A</color>
+    <color name="bg_surface_header">#0F1724</color>
+    <color name="bg_surface_elevated">#1A2538</color>
+    <color name="bg_surface_pressed">#24344D</color>
+    <color name="bg_surface_chip">#CC162030</color>
+    <color name="bg_drawer">#111A27</color>
+    <color name="bg_dialog">#162030</color>
 
-    <color name="colorPrimary">#3F51B5</color>
-    <color name="colorPrimaryDark">#303f9f</color>
-    <color name="colorAccent">#ff4081</color>
-    <color name="year">#999999</color>
-    <color name="title">#62a262</color>
-    <color name="yellow100">#fff9c4</color>
-    <color name="darker_white">#d3d3d3</color>
+    <color name="border_subtle">#263549</color>
+    <color name="divider_subtle">#1E2B3E</color>
+
+    <color name="accent_primary">#38BDF8</color>
+    <color name="accent_primary_dark">#0284C7</color>
+    <color name="accent_primary_pressed">#0369A1</color>
+    <color name="accent_soft">#1E3A5F</color>
+    <color name="accent_ripple">#3338BDF8</color>
+
+    <color name="text_primary">#F1F5F9</color>
+    <color name="text_secondary">#94A3B8</color>
+    <color name="text_tertiary">#64748B</color>
+
+    <color name="semantic_in_range">#38BDF8</color>
+    <color name="semantic_high">#F59E0B</color>
+    <color name="semantic_low">#EF4444</color>
+    <color name="semantic_treatment">#10B981</color>
+    <color name="semantic_treatment_bright">#34D399</color>
+    <color name="semantic_predictive">#A78BFA</color>
+    <color name="semantic_danger_bg">#3B151D</color>
+    <color name="semantic_danger_border">#7F1D1D</color>
+    <color name="semantic_danger_pressed">#991B1B</color>
+
+    <color name="percentile_outer">#0369A1</color>
+    <color name="percentile_inner">#0EA5E9</color>
+    <color name="percentile_median">#BAE6FD</color>
+
+    <color name="colorPrimary">#0F1724</color>
+    <color name="colorPrimaryDark">#0B111A</color>
+    <color name="colorAccent">#38BDF8</color>
+    <color name="year">#94A3B8</color>
+    <color name="title">#34D399</color>
+    <color name="yellow100">#BAE6FD</color>
+    <color name="darker_white">#CBD5E1</color>
 </resources>

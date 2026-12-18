@@ -1,78 +1,264 @@
 <resources>
-        <style name="AppTheme" parent="Theme.AppCompat">
+    <!-- Primary Modern Deep Slate Dark App Theme -->
+    <style name="AppTheme" parent="Theme.AppCompat">
+        <item name="colorPrimary">@color/bg_surface_header</item>
+        <item name="colorPrimaryDark">@color/bg_canvas</item>
+        <item name="colorAccent">@color/accent_primary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlActivated">@color/accent_primary</item>
+        <item name="colorControlHighlight">@color/accent_ripple</item>
+        <item name="colorButtonNormal">@color/bg_surface_elevated</item>
         <item name="android:windowBackground">@drawable/holo_background</item>
-        <item name="android:actionBarStyle">@style/MyActionBar</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="actionBarStyle">@style/ModernActionBar</item>
+        <item name="android:actionBarStyle">@style/ModernMaterialActionBar</item>
+        <item name="alertDialogTheme">@style/ModernAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ModernAlertDialog</item>
+        <item name="buttonStyle">@style/ModernButton</item>
+        <item name="android:buttonStyle">@style/ModernButton</item>
+        <item name="editTextStyle">@style/ModernEditText</item>
+        <item name="android:editTextStyle">@style/ModernEditText</item>
+        <item name="android:listDivider">@drawable/divider_subtle</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
-    <style name="AppThemeReference" parent="Theme.AppCompat">
-        <item name="android:background">#212121</item>
-        <item name="android:actionBarStyle">@style/MyActionBar</item>
-        <item name="android:textColor">@android:color/white</item>
+
+    <style name="AppThemeReference" parent="AppTheme">
+        <item name="android:windowBackground">@color/bg_canvas</item>
     </style>
 
     <style name="StatisticsWhiteTheme" parent="Theme.AppCompat.Light">
-        <item name="android:background">@android:color/white</item>
-        <item name="android:textColor">@android:color/black</item>
+        <item name="colorPrimary">#FFFFFF</item>
+        <item name="colorPrimaryDark">#E2E8F0</item>
+        <item name="colorAccent">@color/accent_primary_dark</item>
+        <item name="android:windowBackground">#F8FAFC</item>
+        <item name="android:colorBackground">#F8FAFC</item>
+        <item name="android:textColor">#0F172A</item>
+        <item name="android:textColorPrimary">#0F172A</item>
+        <item name="android:textColorSecondary">#475569</item>
     </style>
-
 
     <style name="AppThemeToolBar" parent="Theme.AppCompat.NoActionBar">
-    <item name="android:background">#212121</item>
-
-    <item name="android:textColor">@android:color/white</item>
-</style>
-    <style name="AppThemeToolBarLite" parent="Theme.AppCompat.NoActionBar">
-        <item name="android:actionBarStyle">@style/MyActionBar</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="colorPrimary">@color/bg_surface_header</item>
+        <item name="colorPrimaryDark">@color/bg_canvas</item>
+        <item name="colorAccent">@color/accent_primary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlActivated">@color/accent_primary</item>
+        <item name="colorControlHighlight">@color/accent_ripple</item>
+        <item name="colorButtonNormal">@color/bg_surface_elevated</item>
+        <item name="android:windowBackground">@drawable/holo_background</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="alertDialogTheme">@style/ModernAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ModernAlertDialog</item>
+        <item name="buttonStyle">@style/ModernButton</item>
+        <item name="android:buttonStyle">@style/ModernButton</item>
+        <item name="editTextStyle">@style/ModernEditText</item>
+        <item name="android:editTextStyle">@style/ModernEditText</item>
+        <item name="android:listDivider">@drawable/divider_subtle</item>
+        <item name="android:fontFamily">sans-serif</item>
     </style>
+
+    <style name="AppThemeToolBarLite" parent="AppThemeToolBar" />
 
     <style name="Toolbar">
-        <item name="android:background">?attr/colorPrimary</item>
+        <item name="android:background">@drawable/bg_actionbar</item>
         <item name="theme">@style/ThemeOverlay.AppCompat.Dark.ActionBar</item>
+        <item name="popupTheme">@style/ThemeOverlay.AppCompat.Dark</item>
+        <item name="titleTextAppearance">@style/ModernActionBarTitle</item>
     </style>
 
-    <style name="OldAppTheme" parent="android:Theme.Holo">
-        <item name="android:actionBarStyle">@style/MyActionBar</item>
-        <item name="android:textColor">@android:color/white</item>
+    <!-- Upgraded legacy Activity theme (Material dark slate; safe for non-AppCompat ListActivity) -->
+    <style name="OldAppTheme" parent="android:Theme.Material">
+        <item name="android:colorPrimary">@color/bg_surface_header</item>
+        <item name="android:colorPrimaryDark">@color/bg_canvas</item>
+        <item name="android:colorAccent">@color/accent_primary</item>
+        <item name="android:windowBackground">@drawable/holo_background</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:actionBarStyle">@style/ModernMaterialActionBar</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:buttonStyle">@style/ModernButton</item>
+        <item name="android:editTextStyle">@style/ModernEditText</item>
+        <item name="android:listDivider">@drawable/divider_subtle</item>
     </style>
 
-    <style name="OldAppThemeNoTitleBar" parent="android:Theme.Holo.NoActionBar">
-
+    <style name="OldAppThemeNoTitleBar" parent="android:Theme.Material.NoActionBar">
+        <item name="android:colorPrimary">@color/bg_surface_header</item>
+        <item name="android:colorPrimaryDark">@color/bg_canvas</item>
+        <item name="android:colorAccent">@color/accent_primary</item>
+        <item name="android:windowBackground">@drawable/holo_background</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:buttonStyle">@style/ModernButton</item>
+        <item name="android:editTextStyle">@style/ModernEditText</item>
     </style>
 
-    <style name="PopUpKeypad" parent="Theme.AppCompat.Light.NoActionBar">
+    <style name="PopUpKeypad" parent="Theme.AppCompat.NoActionBar">
         <item name="android:windowIsTranslucent">true</item>
+        <item name="android:windowBackground">@android:color/transparent</item>
+        <item name="android:backgroundDimEnabled">true</item>
+        <item name="android:backgroundDimAmount">0.6</item>
         <item name="android:windowCloseOnTouchOutside">true</item>
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
-
+        <item name="colorAccent">@color/accent_primary</item>
     </style>
+
     <style name="KeypadButton">
         <item name="android:layout_margin">5dp</item>
-        <item name="android:background">#666666</item>
-        <item name="android:fontFamily">sans-serif</item>
-        <item name="android:textColor">@android:color/white</item>
+        <item name="android:background">@drawable/bg_keypad_key</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:stateListAnimator">@null</item>
     </style>
 
+    <!-- Reusable Modern Widget Styles -->
+    <style name="ModernActionBar" parent="Widget.AppCompat.ActionBar.Solid">
+        <item name="background">@drawable/bg_actionbar</item>
+        <item name="elevation">0dp</item>
+        <item name="titleTextStyle">@style/ModernActionBarTitle</item>
+    </style>
+
+    <style name="ModernActionBarTitle" parent="TextAppearance.AppCompat.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="ModernMaterialActionBar" parent="@android:style/Widget.Material.ActionBar.Solid">
+        <item name="android:background">@drawable/bg_actionbar</item>
+        <item name="android:elevation">0dp</item>
+        <item name="android:titleTextStyle">@style/ModernMaterialActionBarTitle</item>
+    </style>
+
+    <style name="ModernMaterialActionBarTitle" parent="@android:style/TextAppearance.Material.Widget.ActionBar.Title">
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">19sp</item>
+    </style>
+
+    <style name="ModernButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_button_secondary</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">14sp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+        <item name="android:paddingTop">10dp</item>
+        <item name="android:paddingBottom">10dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="ModernPrimaryButton" parent="ModernButton">
+        <item name="android:background">@drawable/bg_button_primary</item>
+        <item name="android:textColor">#FFFFFF</item>
+    </style>
+
+    <style name="ModernDangerButton" parent="ModernButton">
+        <item name="android:background">@drawable/bg_button_danger</item>
+        <item name="android:textColor">#FCA5A5</item>
+    </style>
+
+    <style name="ModernEditText" parent="Widget.AppCompat.EditText">
+        <item name="android:background">@drawable/bg_edittext</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
+        <item name="android:minHeight">44dp</item>
+    </style>
+
+    <style name="ModernAlertDialog" parent="Theme.AppCompat.Dialog.Alert">
+        <item name="colorAccent">@color/accent_primary</item>
+        <item name="android:background">@color/bg_dialog</item>
+        <item name="android:windowBackground">@drawable/bg_dialog_surface</item>
+        <item name="android:textColorPrimary">@color/text_primary</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="buttonBarPositiveButtonStyle">@style/ModernDialogButton</item>
+        <item name="buttonBarNegativeButtonStyle">@style/ModernDialogButton</item>
+        <item name="buttonBarNeutralButtonStyle">@style/ModernDialogButton</item>
+    </style>
+
+    <style name="ModernDialogButton" parent="Widget.AppCompat.Button.ButtonBar.AlertDialog">
+        <item name="android:textColor">@color/accent_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <style name="HomeTimePillButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_pill_button</item>
+        <item name="android:textColor">@color/text_primary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">34dp</item>
+        <item name="android:minWidth">48dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_marginStart">4dp</item>
+        <item name="android:layout_marginEnd">4dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <style name="StatsPeriodPillButton" parent="Widget.AppCompat.Button">
+        <item name="android:background">@drawable/bg_pill_button</item>
+        <item name="android:textColor">#FFFFFF</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">13sp</item>
+        <item name="android:minHeight">34dp</item>
+        <item name="android:minWidth">46dp</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:layout_marginStart">3dp</item>
+        <item name="android:layout_marginEnd">3dp</item>
+        <item name="android:stateListAnimator">@null</item>
+    </style>
+
+    <!-- Showcase / Onboarding styles -->
     <style name="CustomShowcaseTheme" parent="ShowcaseView.Light">
-        <item name="sv_backgroundColor">#3300A621</item>
-        <item name="sv_showcaseColor">#00801A</item>
+        <item name="sv_backgroundColor">#D90B111A</item>
+        <item name="sv_showcaseColor">@color/accent_primary_dark</item>
         <item name="sv_buttonText">Hide</item>
         <item name="sv_tintButtonColor">false</item>
         <item name="sv_titleTextAppearance">@style/CustomTitle</item>
     </style>
 
     <style name="CustomShowcaseTheme2" parent="ShowcaseView">
-        <item name="sv_backgroundColor">#f2212121</item>
-        <item name="sv_showcaseColor">#7a7225</item>
+        <item name="sv_backgroundColor">#EB0B111A</item>
+        <item name="sv_showcaseColor">@color/accent_primary_dark</item>
         <item name="sv_buttonText">@string/ok</item>
         <item name="sv_titleTextAppearance">@style/CustomTitle2</item>
         <item name="sv_detailTextAppearance">@style/CustomText2</item>
     </style>
 
     <style name="CustomShowcaseTheme3" parent="ShowcaseView.Light">
-        <item name="sv_backgroundColor">#c8ed680f</item>
-        <item name="sv_showcaseColor">#ed680f</item>
+        <item name="sv_backgroundColor">#D90F1724</item>
+        <item name="sv_showcaseColor">@color/semantic_high</item>
         <item name="sv_buttonText">Hide</item>
         <item name="sv_tintButtonColor">false</item>
         <item name="sv_titleTextAppearance">@style/CustomTitle2</item>
@@ -80,81 +266,94 @@
     </style>
 
     <style name="CustomTitle" parent="TextAppearance.ShowcaseView.Title">
-        <item name="android:textColor">#00801A</item>
+        <item name="android:textColor">@color/accent_primary</item>
     </style>
 
     <style name="CustomTitle2" parent="TextAppearance.ShowcaseView.Title.Light">
-        <item name="android:textColor">#deffffff</item>
+        <item name="android:textColor">@color/text_primary</item>
     </style>
 
     <style name="CustomText2" parent="TextAppearance.ShowcaseView.Detail.Light">
-        <item name="android:textColor">#8affffff</item>
+        <item name="android:textColor">@color/text_secondary</item>
     </style>
 
+    <!-- Legacy ActionBar aliases preserved for compatibility -->
+    <style name="MyActionBar" parent="@style/ModernMaterialActionBar" />
 
-    <!-- ActionBar styles -->
-    <style name="MyActionBar"
-        parent="@android:style/Widget.Holo.ActionBar">
-        <item name="android:background">#212121</item>
-        <!--<item name="android:color">#616161</item>-->
-    </style>
-    <style name="WhiteActionBar"
-        parent="@android:style/Widget.Holo.ActionBar">
+    <style name="WhiteActionBar" parent="@style/ModernMaterialActionBar">
         <item name="android:colorForeground">@style/WhiteActionBar.Title</item>
-        <item name="android:background">#212121</item>
         <item name="android:titleTextStyle">@style/WhiteActionBar.Title</item>
         <item name="android:subtitleTextStyle">@style/WhiteActionBar.Subtitle</item>
-        <!--<item name="android:color">#616161</item>-->
-    </style>
-    <style name="WhiteActionBar.Title">
-        <item name="android:textColor">@android:color/black</item>
-    </style>
-    <style name="WhiteActionBar.Subtitle">
-        <item name="android:textColor">@android:color/black</item>
     </style>
 
-    <!-- The settings screen (androidx.preference), drawn to look as the old one did. -->
+    <style name="WhiteActionBar.Title">
+        <item name="android:textColor">@color/text_primary</item>
+    </style>
+
+    <style name="WhiteActionBar.Subtitle">
+        <item name="android:textColor">@color/text_secondary</item>
+    </style>
+
+    <!-- Modern Deep Slate Settings Theme (androidx.preference) -->
     <style name="SettingsTheme" parent="Theme.AppCompat">
-        <item name="colorAccent">@android:color/holo_blue_light</item>
+        <item name="colorPrimary">@color/bg_surface_header</item>
+        <item name="colorPrimaryDark">@color/bg_canvas</item>
+        <item name="colorAccent">@color/accent_primary</item>
+        <item name="colorControlNormal">@color/text_secondary</item>
+        <item name="colorControlActivated">@color/accent_primary</item>
+        <item name="colorControlHighlight">@color/accent_ripple</item>
         <item name="android:windowBackground">@drawable/settings_background</item>
-        <item name="android:colorBackground">@android:color/black</item>
+        <item name="android:colorBackground">@color/bg_canvas</item>
+        <item name="android:statusBarColor">@color/bg_canvas</item>
+        <item name="android:navigationBarColor">@color/bg_canvas</item>
+        <item name="android:textColorSecondary">@color/text_secondary</item>
+        <item name="android:textColorHint">@color/text_tertiary</item>
         <item name="actionBarStyle">@style/SettingsActionBar</item>
         <item name="preferenceTheme">@style/SettingsPreferenceOverlay</item>
+        <item name="alertDialogTheme">@style/ModernAlertDialog</item>
+        <item name="android:alertDialogTheme">@style/ModernAlertDialog</item>
         <item name="android:timePickerStyle">@style/SettingsTimePicker</item>
         <item name="android:listPreferredItemHeightSmall">64dp</item>
-        <item name="actionBarSize">48dp</item>
-        <item name="android:listPreferredItemPaddingLeft">8dp</item>
-        <item name="android:listPreferredItemPaddingStart">8dp</item>
-        <item name="android:listPreferredItemPaddingRight">8dp</item>
-        <item name="android:listPreferredItemPaddingEnd">8dp</item>
+        <item name="actionBarSize">56dp</item>
+        <item name="android:listPreferredItemPaddingLeft">16dp</item>
+        <item name="android:listPreferredItemPaddingStart">16dp</item>
+        <item name="android:listPreferredItemPaddingRight">16dp</item>
+        <item name="android:listPreferredItemPaddingEnd">16dp</item>
+        <item name="android:listDivider">@drawable/divider_subtle</item>
         <item name="android:switchStyle">@style/SettingsPref.SwitchWidget</item>
         <item name="android:textAppearanceListItem">@style/SettingsPref.TitleText</item>
     </style>
-    <!-- Setting titles in white (textColorPrimary), dimmed when disabled; AppCompat's Medium is 70 % white. -->
+
     <style name="SettingsPref.TitleText" parent="TextAppearance.AppCompat.Medium">
         <item name="android:textColor">?android:attr/textColorPrimary</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
     </style>
-    <!-- Shows a switch's switchTextOn/Off (ON/OFF, km/miles), as the old switches did. -->
+
+    <!-- Rounded pill switch supporting custom switchTextOn/Off labels (ON/OFF, km/miles) -->
     <style name="SettingsPref.SwitchWidget" parent="android:Widget.Material.CompoundButton.Switch">
         <item name="android:showText">true</item>
         <item name="android:thumb">@drawable/settings_switch_thumb</item>
         <item name="android:track">@drawable/settings_switch_track</item>
-        <item name="android:thumbTextPadding">12dp</item>
-        <item name="android:switchMinWidth">96dp</item>
+        <item name="android:thumbTextPadding">10dp</item>
+        <item name="android:switchMinWidth">72dp</item>
         <item name="android:switchTextAppearance">@style/SettingsPref.SwitchText</item>
     </style>
+
     <style name="SettingsPref.SwitchText" parent="android:TextAppearance.Material.Small">
         <item name="android:textColor">@color/settings_switch_text</item>
-        <item name="android:textSize">12sp</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textSize">11sp</item>
     </style>
+
     <style name="SettingsActionBar" parent="Widget.AppCompat.ActionBar.Solid">
-        <item name="background">@color/settings_action_bar</item>
+        <item name="background">@drawable/bg_actionbar</item>
         <item name="elevation">0dp</item>
-        <item name="height">48dp</item>
+        <item name="height">56dp</item>
         <item name="displayOptions">showHome|showTitle</item>
         <item name="icon">@drawable/ic_launcher</item>
-        <item name="titleTextStyle">@android:style/TextAppearance.Holo.Widget.ActionBar.Title</item>
+        <item name="titleTextStyle">@style/ModernActionBarTitle</item>
     </style>
+
     <style name="SettingsPreferenceOverlay" parent="PreferenceThemeOverlay">
         <item name="preferenceStyle">@style/SettingsPref</item>
         <item name="preferenceScreenStyle">@style/SettingsPref.Screen</item>
@@ -166,6 +365,7 @@
         <item name="preferenceCategoryStyle">@style/SettingsPref.Category</item>
         <item name="seekBarPreferenceStyle">@style/SettingsPref.SeekBar</item>
     </style>
+
     <style name="SettingsPref" parent="Preference.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
     <style name="SettingsPref.Screen" parent="Preference.PreferenceScreen.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
     <style name="SettingsPref.CheckBox" parent="Preference.CheckBoxPreference.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
@@ -174,14 +374,17 @@
     <style name="SettingsPref.Dialog" parent="Preference.DialogPreference.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
     <style name="SettingsPref.EditText" parent="Preference.DialogPreference.EditTextPreference.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
     <style name="SettingsPref.SeekBar" parent="Preference.SeekBarPreference.Material"><item name="iconSpaceReserved">false</item><item name="allowDividerAbove">true</item><item name="allowDividerBelow">true</item></style>
+
     <style name="SettingsPref.Category" parent="Preference.Category.Material">
         <item name="iconSpaceReserved">false</item>
         <item name="android:layout">@layout/settings_category</item>
         <item name="allowDividerAbove">false</item>
         <item name="allowDividerBelow">false</item>
     </style>
+
     <style name="SettingsTimePicker" parent="android:Widget.Material.TimePicker">
         <item name="android:timePickerMode">spinner</item>
     </style>
-    <color name="settings_action_bar">#212121</color>
+
+    <color name="settings_action_bar">@color/bg_surface_header</color>
 </resources>

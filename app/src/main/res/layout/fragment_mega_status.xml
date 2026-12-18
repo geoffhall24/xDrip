@@ -9,21 +9,25 @@
     tools:context="com.eveningoutpost.dexdrip.MegaStatus$PlaceholderFragment">
 
     <TextView
-        android:paddingTop="5dp"
-        android:paddingBottom="10dp"
         android:id="@+id/section_label"
         android:layout_width="wrap_content"
-        android:text="lorem"
-        android:textColor="#fff9c4"
         android:layout_height="wrap_content"
-        android:layout_centerHorizontal="true" />
+        android:layout_centerHorizontal="true"
+        android:fontFamily="sans-serif-medium"
+        android:paddingBottom="10dp"
+        android:paddingTop="12dp"
+        android:text="lorem"
+        android:textColor="@color/accent_primary"
+        android:textSize="15sp" />
 
-    <ListView xmlns:android="http://schemas.android.com/apk/res/android"
-        android:layout_below="@+id/section_label"
+    <ListView
+        android:id="@+id/list_label"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:id="@+id/list_label"
-        >
-    </ListView>
+        android:layout_below="@+id/section_label"
+        android:clipToPadding="false"
+        android:divider="@drawable/divider_subtle"
+        android:dividerHeight="1dp"
+        android:paddingBottom="16dp" />
 
 </RelativeLayout>

@@ -41,7 +41,7 @@
         <LinearLayout
             android:layout_width="fill_parent"
             android:layout_height="fill_parent"
-            android:background="#212121"
+            android:background="@color/bg_canvas"
             android:orientation="vertical"
             android:padding="0dp">
 
@@ -49,13 +49,18 @@
                 android:id="@+id/my_toolbar"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:minHeight="?attr/actionBarSize" />
+                android:background="@drawable/bg_actionbar"
+                android:elevation="0dp"
+                android:minHeight="?attr/actionBarSize"
+                app:popupTheme="@style/ThemeOverlay.AppCompat.Dark"
+                app:theme="@style/ThemeOverlay.AppCompat.Dark.ActionBar"
+                app:titleTextAppearance="@style/ModernActionBarTitle" />
 
             <RelativeLayout
                 android:id="@+id/home_layout_holder"
                 android:layout_width="match_parent"
                 android:layout_height="0dp"
-                android:layout_marginTop="-5dp"
+                android:layout_marginTop="0dp"
                 android:layout_weight="0.80"
                 android:paddingLeft="0dp"
                 android:paddingRight="0dp"
@@ -68,7 +73,7 @@
                     android:layout_height="match_parent"
                     android:layout_alignParentEnd="true"
                     android:layout_alignParentStart="false"
-                    android:layout_marginTop="45dp"
+                    android:layout_marginTop="52dp"
                     android:padding="0dp" />
 
                 <TextView
@@ -78,38 +83,47 @@
                     android:layout_alignParentLeft="true"
                     android:layout_alignParentTop="true"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="left|top"
-                    android:paddingEnd="10dp"
-                    android:paddingStart="10dp"
+                    android:paddingEnd="14dp"
+                    android:paddingStart="14dp"
+                    android:paddingTop="6dp"
                     android:text="@string/alerts"
                     android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#C30909" />
+                    android:textColor="@color/semantic_low" />
 
 
                 <LinearLayout
+                    android:id="@+id/layoutCurrentBgValueRealTime"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignParentEnd="true"
-                    android:layout_margin="0dp"
-                    android:padding="0dp"
-                    android:id="@+id/layoutCurrentBgValueRealTime"
-                    android:orientation="horizontal">
+                    android:layout_marginTop="2dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingEnd="6dp">
 
                     <TextView
                         android:id="@+id/currentBgValueRealTime"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_gravity="right"
-                        android:layout_marginBottom="4dp"
-                        android:layout_marginTop="-10dp"
+                        android:layout_gravity="right|center_vertical"
+                        android:layout_marginBottom="2dp"
+                        android:layout_marginTop="-6dp"
                         android:layout_toStartOf="@+id/trendArrow"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
+                        android:fontFamily="sans-serif-medium"
                         android:gravity="right"
-                        android:paddingEnd="20dp"
+                        android:letterSpacing="-0.02"
+                        android:paddingEnd="16dp"
                         android:paddingTop="0dp"
+                        android:shadowColor="@color/bg_canvas"
+                        android:shadowDx="0"
+                        android:shadowDy="2"
+                        android:shadowRadius="10"
                         android:text="13.3"
-                        android:textSize="50sp" />
+                        android:textSize="54sp" />
 
                     <ImageView
                         android:id="@+id/trendArrow"
@@ -117,9 +131,9 @@
                         android:layout_height="wrap_content"
                         android:layout_alignParentEnd="true"
                         android:layout_alignParentTop="true"
-                        android:layout_marginRight="25dp"
-                        android:layout_marginLeft="10dp"
-                        android:layout_marginTop="18dp"
+                        android:layout_marginLeft="6dp"
+                        android:layout_marginRight="18dp"
+                        android:layout_marginTop="10dp"
                         android:layout_weight="1"
                         android:background="@android:color/transparent"
                         android:gravity="right"
@@ -128,9 +142,8 @@
                         android:paddingEnd="0dp"
                         android:paddingStart="0dp"
                         android:paddingTop="0dp"
-
-                        app:srcCompat="@drawable/ic_arrow_forward_color_24dp"
-                        app:showIfTrue="@{safeUnbox(vs.included[`graphic_trend_arrow`])}" />
+                        app:showIfTrue="@{safeUnbox(vs.included[`graphic_trend_arrow`])}"
+                        app:srcCompat="@drawable/ic_arrow_forward_color_24dp" />
                 </LinearLayout>
 
                 <TextView
@@ -140,15 +153,17 @@
                     android:layout_alignParentStart="true"
                     android:layout_below="@+id/notices"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="left|top"
-                    android:paddingEnd="10dp"
-                    android:paddingStart="10dp"
-                    android:shadowColor="#ff212121"
+                    android:paddingEnd="14dp"
+                    android:paddingStart="14dp"
+                    android:shadowColor="@color/bg_canvas"
                     android:shadowDx="0"
                     android:shadowDy="0"
-                    android:shadowRadius="14"
+                    android:shadowRadius="12"
                     android:text="Extra status line"
-                    android:textAppearance="?android:attr/textAppearanceSmall" />
+                    android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:textColor="@color/text_primary" />
 
                 <TextView
                     android:id="@+id/textBridgeBattery"
@@ -156,11 +171,14 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
                     android:layout_below="@+id/extraStatusLine"
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="14dp"
+                    android:layout_marginTop="2dp"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif"
                     android:inputType="none"
                     android:text="Battery Status"
                     android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="normal" />
 
@@ -170,91 +188,86 @@
                     android:layout_height="wrap_content"
                     android:layout_alignParentStart="true"
                     android:layout_below="@+id/textBridgeBattery"
-                    android:layout_marginRight="5dp"
-                    android:layout_marginTop="-2dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_marginTop="2dp"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="left|top"
-                    android:paddingEnd="30dp"
-                    android:paddingStart="35dp"
-                    android:shadowColor="#ff212121"
+                    android:paddingEnd="44dp"
+                    android:paddingStart="14dp"
+                    android:shadowColor="@color/bg_canvas"
                     android:shadowDx="0"
                     android:shadowDy="0"
-                    android:shadowRadius="14"
+                    android:shadowRadius="12"
                     android:text="Low prediction"
                     android:textAppearance="?android:attr/textAppearanceSmall"
-                    android:textColor="#C30909"
+                    android:textColor="@color/semantic_low"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/btnTreatment"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/layoutCurrentBgValueRealTime"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:layout_alignEnd="@+id/layoutCurrentBgValueRealTime"
-                    android:layout_marginTop="1dp"
-                    android:layout_marginRight="6dp"
-                    android:background="@android:color/transparent"
+                    android:layout_below="@+id/layoutCurrentBgValueRealTime"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_icon_chip"
                     android:contentDescription="@string/speaktreatment"
-                    android:gravity="right"
+                    android:gravity="center"
                     android:nestedScrollingEnabled="false"
-                    android:paddingLeft="2dp"
-                    android:paddingTop="2dp"
-                    android:paddingRight="4dp"
-                    android:paddingBottom="1dp"
-                    android:src="@drawable/ic_eyedropper_variant_grey600_24dp" />
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_eyedropper_variant_grey600_24dp"
+                    android:tint="@color/accent_primary" />
 
                 <ImageButton
                     android:id="@+id/btnNote"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignEnd="@+id/lowpredict"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignStart="@+id/btnTreatment"
                     android:layout_below="@+id/btnTreatment"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginTop="4dp"
-                    android:background="@android:color/transparent"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_icon_chip"
                     android:contentDescription="Add note"
-                    android:gravity="right"
+                    android:gravity="center"
                     android:onClick="showNoteTextInputDialog"
-                    android:paddingBottom="2dp"
-                    android:paddingLeft="2dp"
-                    android:paddingRight="6dp"
-                    android:paddingTop="2dp"
-                    android:src="@drawable/ic_note_plus_grey600_24dp" />
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_note_plus_grey600_24dp"
+                    android:tint="@color/text_primary" />
 
 
                 <ImageButton
                     android:id="@+id/btnUndo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:layout_alignStart="@+id/btnNote"
                     android:layout_below="@+id/btnNote"
                     android:layout_marginTop="8dp"
-                    android:background="@android:color/transparent"
-
+                    android:background="@drawable/bg_icon_chip"
                     android:contentDescription="Undo last"
                     android:onClick="undoButtonClick"
-                    android:paddingBottom="3dp"
-                    android:paddingLeft="1dp"
-                    android:paddingRight="3dp"
-                    android:paddingTop="2dp"
-                    android:src="@drawable/ic_undo_variant_grey600_24dp" />
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_undo_variant_grey600_24dp"
+                    android:tint="@color/text_secondary" />
 
 
                 <ImageButton
                     android:id="@+id/btnRedo"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
                     android:layout_alignStart="@+id/btnUndo"
                     android:layout_below="@+id/btnUndo"
                     android:layout_marginTop="8dp"
-                    android:background="@android:color/transparent"
+                    android:background="@drawable/bg_icon_chip"
                     android:contentDescription="Redo last"
                     android:onClick="redoButtonClick"
-                    android:paddingBottom="1dp"
-                    android:paddingLeft="1dp"
-                    android:paddingRight="3dp"
-                    android:paddingTop="1dp"
-                    android:src="@drawable/ic_redo_variant_grey600_24dp" />
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_redo_variant_grey600_24dp"
+                    android:tint="@color/text_secondary" />
 
 
                 <TextView
@@ -262,46 +275,59 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignTop="@+id/btnTreatment"
-                    android:layout_marginTop="6dp"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginTop="8dp"
                     android:layout_toStartOf="@+id/btnTreatment"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
                     android:gravity="right"
-                    android:shadowColor="@android:color/black"
-
-                    android:shadowDx="1"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
                     android:shadowDy="1"
-                    android:shadowRadius="0"
+                    android:shadowRadius="8"
                     android:text="Treatment voice data appears here"
                     android:textAlignment="gravity"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="14dp" />
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="14sp" />
 
                 <ImageButton
                     android:id="@+id/approveTreatment"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
                     android:layout_alignParentStart="true"
                     android:layout_below="@+id/btnTreatment"
-                    android:layout_marginStart="29dp"
+                    android:layout_marginStart="20dp"
+                    android:layout_marginTop="4dp"
+                    android:background="@drawable/bg_button_primary"
                     android:contentDescription="Confirm Treatment"
-                    android:src="@android:drawable/ic_input_add" />
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
+                    android:src="@android:drawable/ic_input_add"
+                    android:tint="#FFFFFF" />
 
                 <ImageButton
                     android:id="@+id/cancelTreatment"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
                     android:layout_alignTop="@+id/approveTreatment"
+                    android:layout_marginStart="10dp"
                     android:layout_toEndOf="@+id/approveTreatment"
-                    android:src="@android:drawable/ic_delete" />
+                    android:background="@drawable/bg_button_danger"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
+                    android:src="@android:drawable/ic_delete"
+                    android:tint="#FCA5A5" />
 
                 <ImageButton
                     android:id="@+id/bloodTestButton"
-                    android:layout_width="wrap_content"
-
-                    android:layout_height="wrap_content"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_alignBottom="@+id/cancelTreatment"
-                    android:layout_marginStart="29dp"
+                    android:layout_marginStart="20dp"
                     android:layout_toEndOf="@+id/cancelTreatment"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_touch_app_white_48dp" />
 
                 <TextView
@@ -309,20 +335,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/bloodTestButton"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/bloodTestButton"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="102 mg/dl"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="22sp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/buttonCarbs"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_alignStart="@+id/bloodTestButton"
                     android:layout_below="@+id/bloodTestButton"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_local_dining_white_48dp" />
 
                 <TextView
@@ -330,20 +366,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/buttonCarbs"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/buttonCarbs"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="65 grams"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="22dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/buttonInsulin0"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/textCarbohydrate"
+                    android:layout_width="48dp"
+                    android:layout_height="48dp"
                     android:layout_alignLeft="@+id/buttonCarbs"
+                    android:layout_below="@+id/textCarbohydrate"
+                    android:layout_marginTop="12dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_colorize_white_48dp" />
 
 
@@ -351,20 +397,30 @@
                     android:id="@+id/textInsulinSumUnits"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_below="@+id/textCarbohydrate"
                     android:layout_alignLeft="@+id/textCarbohydrate"
+                    android:layout_below="@+id/textCarbohydrate"
+                    android:layout_marginTop="20dp"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="14 units"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="22dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/buttonInsulin1"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/textInsulinSumUnits"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_alignLeft="@+id/buttonCarbs"
+                    android:layout_below="@+id/textInsulinSumUnits"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_colorize_white_48dp" />
 
                 <TextView
@@ -372,21 +428,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/buttonInsulin1"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/buttonInsulin1"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="14 units"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="18dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/buttonInsulin2"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/buttonInsulin1"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_alignLeft="@+id/buttonInsulin1"
+                    android:layout_below="@+id/buttonInsulin1"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_colorize_white_48dp" />
 
                 <TextView
@@ -394,21 +459,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/buttonInsulin2"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/buttonInsulin2"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="14 units"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="18dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/buttonInsulin3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_below="@+id/buttonInsulin2"
+                    android:layout_width="44dp"
+                    android:layout_height="44dp"
                     android:layout_alignLeft="@+id/buttonInsulin2"
+                    android:layout_below="@+id/buttonInsulin2"
+                    android:layout_marginTop="6dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_colorize_white_48dp" />
 
                 <TextView
@@ -416,21 +490,30 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/buttonInsulin3"
-                    android:layout_marginStart="0dp"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/buttonInsulin3"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="14 units"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="18dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="18sp"
                     android:textStyle="bold" />
 
                 <ImageButton
                     android:id="@+id/timeButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_width="46dp"
+                    android:layout_height="46dp"
                     android:layout_alignStart="@+id/approveTreatment"
                     android:layout_below="@+id/bloodTestButton"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_treatment_badge"
+                    android:padding="8dp"
+                    android:scaleType="centerInside"
                     android:src="@drawable/ic_av_timer_white_36dp" />
 
                 <TextView
@@ -438,12 +521,18 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_alignBottom="@+id/timeButton"
-                    android:layout_marginBottom="12dp"
+                    android:layout_marginBottom="10dp"
+                    android:layout_marginStart="8dp"
                     android:layout_toEndOf="@+id/timeButton"
                     android:background="@android:color/transparent"
+                    android:fontFamily="sans-serif-medium"
+                    android:shadowColor="@color/bg_canvas"
+                    android:shadowDx="0"
+                    android:shadowDy="1"
+                    android:shadowRadius="8"
                     android:text="00:00"
-                    android:textColor="@android:color/holo_green_light"
-                    android:textSize="22dp"
+                    android:textColor="@color/semantic_treatment_bright"
+                    android:textSize="21sp"
                     android:textStyle="bold" />
 
                 <TextView
@@ -451,12 +540,14 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/extraStatusLine"
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="2dp"
                     android:layout_toEndOf="@+id/textBridgeBattery"
                     android:background="@android:color/transparent"
                     android:inputType="none"
                     android:text="Battery Status"
                     android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="normal" />
 
@@ -465,65 +556,74 @@
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:layout_below="@+id/extraStatusLine"
-                    android:layout_marginLeft="10dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginTop="2dp"
                     android:layout_toEndOf="@+id/uploaderbattery"
                     android:background="@android:color/transparent"
                     android:inputType="none"
                     android:text="Sensor Age"
                     android:textAppearance="?android:attr/textAppearanceSmall"
+                    android:textColor="@color/text_secondary"
                     android:textSize="12sp"
                     android:textStyle="normal" />
 
                 <ImageButton
                     android:id="@+id/vehicleModeButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentEnd="true"
+                    android:layout_width="38dp"
+                    android:layout_height="38dp"
+                    android:layout_alignStart="@+id/btnRedo"
                     android:layout_below="@+id/btnRedo"
-                    android:layout_marginRight="8dp"
                     android:layout_marginTop="8dp"
-                    android:background="@android:color/transparent"
-                    android:paddingBottom="2dp"
-                    android:paddingRight="4dp"
-                    android:src="@drawable/ic_car_grey600_24dp" />
+                    android:background="@drawable/bg_icon_chip"
+                    android:padding="7dp"
+                    android:scaleType="centerInside"
+                    android:src="@drawable/ic_car_grey600_24dp"
+                    android:tint="@color/text_secondary" />
 
                 <Button
                     android:id="@+id/bpmButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_alignStart="@+id/vehicleModeButton"
+                    android:layout_width="42dp"
+                    android:layout_height="44dp"
+                    android:layout_alignEnd="@+id/btnTreatment"
                     android:layout_below="@+id/vehicleModeButton"
-                    android:layout_marginBottom="10dp"
-                    android:layout_marginRight="8dp"
-                    android:layout_marginTop="10dp"
-                    android:background="@android:color/transparent"
+                    android:layout_marginBottom="6dp"
+                    android:layout_marginTop="8dp"
+                    android:background="@drawable/bg_icon_chip"
                     android:drawableTop="@drawable/ic_heart_pulse_grey600_24dp"
-                    android:gravity="center_horizontal|center_vertical"
+                    android:gravity="center"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
                     android:onClick="toggleStepsVisibility"
-                    android:paddingBottom="2dp"
-                    android:paddingEnd="4dp"
+                    android:paddingBottom="3dp"
+                    android:paddingEnd="2dp"
+                    android:paddingStart="2dp"
+                    android:paddingTop="3dp"
+                    android:stateListAnimator="@null"
                     android:text="123"
+                    android:textColor="@color/text_secondary"
                     android:textSize="10sp" />
 
                 <Button
                     android:id="@+id/walkButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="40dp"
-                    android:layout_alignStart="@+id/vehicleModeButton"
+                    android:layout_width="42dp"
+                    android:layout_height="44dp"
+                    android:layout_alignEnd="@+id/btnTreatment"
                     android:layout_below="@+id/bpmButton"
-                    android:layout_marginLeft="-10dp"
-                    android:layout_marginRight="0dp"
-                    android:layout_marginTop="0dp"
-                    android:background="@android:color/transparent"
+                    android:layout_marginTop="2dp"
+                    android:background="@drawable/bg_icon_chip"
                     android:drawableTop="@drawable/ic_walk_grey600_24dp"
-                    android:gravity="center_horizontal|center_vertical"
+                    android:gravity="center"
+                    android:minHeight="0dp"
+                    android:minWidth="0dp"
                     android:onClick="toggleStepsVisibility"
-                    android:paddingBottom="0dp"
-                    android:paddingEnd="0dp"
-                    android:paddingStart="0dp"
-                    android:paddingTop="0dp"
+                    android:paddingBottom="3dp"
+                    android:paddingEnd="2dp"
+                    android:paddingStart="2dp"
+                    android:paddingTop="3dp"
+                    android:stateListAnimator="@null"
                     android:text="99999"
-                    android:textSize="10sp" />
+                    android:textColor="@color/text_secondary"
+                    android:textSize="9sp" />
 
 
             </RelativeLayout>
@@ -533,31 +633,40 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="4dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_card_surface"
                 android:gravity="center_horizontal"
                 android:orientation="horizontal"
+                android:paddingBottom="4dp"
+                android:paddingEnd="12dp"
+                android:paddingStart="12dp"
+                android:paddingTop="4dp"
                 app:showIfTrue="@{(safeUnbox(vs.included[`collector_nano_status`]) || safeUnbox(vs.included[`sensor_expiry`]))}">
 
 
                 <TextView
                     android:id="@+id/nanoStatusText"
                     android:layout_width="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginStart="5dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginStart="4dp"
                     android:layout_weight="1"
+                    android:fontFamily="sans-serif-medium"
                     android:text="@{nano.color_watch, default=`Nano Status`}"
-                    app:showIfTrue="@{(safeUnbox(vs.included[`collector_nano_status`] &amp;&amp; nano.color_watch.length() > 0))}"/>
+                    android:textSize="12sp"
+                    app:showIfTrue="@{(safeUnbox(vs.included[`collector_nano_status`] &amp;&amp; nano.color_watch.length() > 0))}" />
 
                 <TextView
                     android:id="@+id/ExpiryStatusText"
                     android:layout_width="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:layout_marginStart="5dp"
                     android:layout_height="wrap_content"
+                    android:layout_marginEnd="4dp"
+                    android:layout_marginStart="8dp"
                     android:layout_weight="1"
-                    android:layout_marginEnd="5dp"
+                    android:fontFamily="sans-serif-medium"
                     android:text="@{expiry.color_watch, default=`Expiry Status`}"
-                    app:showIfTrue="@{(safeUnbox(vs.included[`sensor_expiry`]) &amp;&amp; (expiry.color_watch.length() > 0))}"/>
+                    android:textSize="12sp"
+                    app:showIfTrue="@{(safeUnbox(vs.included[`sensor_expiry`]) &amp;&amp; (expiry.color_watch.length() > 0))}" />
 
             </LinearLayout>
 
@@ -566,6 +675,8 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="6dp"
+                android:layout_marginTop="4dp"
                 android:gravity="center_horizontal"
                 android:orientation="horizontal"
                 app:showIfTrue="@{safeUnbox(vs.included[`source_wizard`])}">
@@ -573,6 +684,7 @@
 
                 <Button
                     android:id="@+id/sourceWizardButton"
+                    style="@style/ModernPrimaryButton"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:onClick="sourceWizardButtonClick"
@@ -585,17 +697,23 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_gravity="center_horizontal"
+                android:layout_marginBottom="6dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_pill_container"
                 android:gravity="center_horizontal"
                 android:orientation="horizontal"
+                android:paddingBottom="4dp"
+                android:paddingEnd="6dp"
+                android:paddingStart="6dp"
+                android:paddingTop="4dp"
                 android:visibility="@{safeUnbox(vs.included[`time_buttons`]) ? View.VISIBLE: View.GONE}">
 
                 <Button
                     android:id="@+id/hourbutton24"
+                    style="@style/HomeTimePillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:longClickable="true"
-                    android:textSize="14sp"
-                    android:minWidth="0dp"
                     android:onClick="timeButtonClick"
                     android:onLongClick="@{home::timeButtonLongClick}"
                     android:text="@{@string/hour_format(24)}"
@@ -603,23 +721,21 @@
 
                 <Button
                     android:id="@+id/hourbutton12"
+                    style="@style/HomeTimePillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:longClickable="true"
-                    android:textSize="14sp"
                     android:onClick="timeButtonClick"
-                    android:minWidth="0dp"
                     android:onLongClick="@{home::timeButtonLongClick}"
                     android:text="@{@string/hour_format(12)}"
                     app:button_indicate="@{home.isHourLocked(12, ui.ping)}" />
 
                 <Button
                     android:id="@+id/hourbutton6"
+                    style="@style/HomeTimePillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:longClickable="true"
-                    android:textSize="14sp"
-                    android:minWidth="0dp"
                     android:onClick="timeButtonClick"
                     android:onLongClick="@{home::timeButtonLongClick}"
                     android:text="@{@string/hour_format(6)}"
@@ -627,17 +743,22 @@
 
                 <Button
                     android:id="@+id/hourbutton3"
+                    style="@style/HomeTimePillButton"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
                     android:longClickable="true"
-                    android:textSize="14sp"
-                    android:minWidth="0dp"
                     android:onClick="timeButtonClick"
                     android:onLongClick="@{home::timeButtonLongClick}"
                     android:text="@{@string/hour_format(3)}"
                     app:button_indicate="@{home.isHourLocked(3, ui.ping)}" />
 
             </LinearLayout>
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@color/divider_subtle"
+                android:visibility="@{safeUnbox(vs.included[`chart_preview`]) ? View.VISIBLE: View.GONE}" />
 
             <lecho.lib.hellocharts.view.PreviewLineChartView
                 android:id="@+id/chart_preview"

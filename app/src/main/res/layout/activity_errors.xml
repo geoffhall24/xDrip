@@ -3,93 +3,115 @@
     xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/drawer_layout"
-    android:layout_width="match_parent" android:layout_height="match_parent">
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
 
     <LinearLayout
-        android:orientation="vertical"
         android:layout_width="match_parent"
-        android:layout_height="match_parent">
+        android:layout_height="match_parent"
+        android:orientation="vertical">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:background="#212121">
+            android:background="@color/bg_canvas"
+            android:padding="10dp">
 
             <LinearLayout
-                android:orientation="horizontal"
+                android:id="@+id/linearLayout4"
                 android:layout_width="fill_parent"
                 android:layout_height="wrap_content"
-                android:id="@+id/linearLayout4">
+                android:layout_marginBottom="8dp"
+                android:background="@drawable/bg_card_surface"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="8dp">
 
                 <CheckBox
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="Low"
                     android:id="@+id/lowSeverityCheckBox"
-                    android:checked="false"/>
-                <CheckBox
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="Mid"
+                    android:checked="false"
+                    android:text="Low"
+                    android:textColor="@color/text_primary" />
+
+                <CheckBox
                     android:id="@+id/midSeverityCheckbox"
-                    android:checked="true"/>
-                <CheckBox
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="High"
-                    android:id="@+id/highSeverityCheckbox"
-                    android:checked="true"/>
-                <CheckBox
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="EL"
-                    android:id="@+id/userEventLowCheckbox"
                     android:checked="true"
-                    android:layout_marginLeft="12dp" />
+                    android:text="Mid"
+                    android:textColor="@color/text_primary" />
+
                 <CheckBox
+                    android:id="@+id/highSeverityCheckbox"
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:text="EH"
+                    android:checked="true"
+                    android:text="High"
+                    android:textColor="@color/text_primary" />
+
+                <CheckBox
+                    android:id="@+id/userEventLowCheckbox"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:checked="true"
+                    android:text="EL"
+                    android:textColor="@color/text_primary" />
+
+                <CheckBox
                     android:id="@+id/userEventHighCheckbox"
-                    android:checked="true"/>
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="EH"
+                    android:textColor="@color/text_primary" />
             </LinearLayout>
 
             <ListView
-                android:layout_width="fill_parent"
-                android:layout_height="437dp"
                 android:id="@+id/errorList"
+                android:layout_width="fill_parent"
+                android:layout_height="match_parent"
+                android:layout_above="@+id/send_logs_button"
                 android:layout_below="@+id/linearLayout4"
-                android:layout_above="@+id/send_logs_button" />
+                android:layout_marginBottom="8dp"
+                android:divider="@drawable/divider_subtle"
+                android:dividerHeight="1dp" />
 
             <Button
-                style="?android:attr/buttonStyleSmall"
+                android:id="@+id/send_logs_button"
+                style="@style/ModernPrimaryButton"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:onClick="uploadLogs"
-                android:text="@string/upload_logs"
-                android:id="@+id/send_logs_button"
                 android:layout_alignParentBottom="true"
-                android:layout_alignParentEnd="true" />
+                android:layout_alignParentEnd="true"
+                android:minHeight="40dp"
+                android:onClick="uploadLogs"
+                android:text="@string/upload_logs" />
 
             <Switch
+                android:id="@+id/autorefresh"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/auto_refresh"
-                android:id="@+id/autorefresh"
                 android:layout_alignParentBottom="true"
                 android:layout_alignParentStart="true"
-                android:paddingBottom="5dp"
-                android:layout_marginBottom="7dp"
-                android:layout_marginLeft="5dp" />
+                android:layout_marginBottom="6dp"
+                android:layout_marginStart="4dp"
+                android:paddingBottom="4dp"
+                android:text="@string/auto_refresh"
+                android:textColor="@color/text_primary" />
 
         </RelativeLayout>
 
     </LinearLayout>
+
     <fragment
         android:id="@+id/navigation_drawer"
-        android:layout_width="@dimen/navigation_drawer_width" android:layout_height="match_parent"
-        android:layout_gravity="start"
         android:name="com.eveningoutpost.dexdrip.NavigationDrawerFragment"
+        android:layout_width="@dimen/navigation_drawer_width"
+        android:layout_height="match_parent"
+        android:layout_gravity="start"
         tools:layout="@layout/fragment_navigation_drawer" />
 
 </androidx.drawerlayout.widget.DrawerLayout>

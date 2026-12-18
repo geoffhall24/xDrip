@@ -6,23 +6,27 @@
     android:layout_height="match_parent"
     android:background="@drawable/keypad_background"
     android:orientation="vertical"
-    android:paddingBottom="1dp"
-    android:paddingLeft="6dp"
-    android:paddingRight="6dp"
-    android:paddingTop="1dp">
+    android:paddingBottom="10dp"
+    android:paddingLeft="10dp"
+    android:paddingRight="10dp"
+    android:paddingTop="10dp">
 
     <TextView
         android:id="@+id/dialed_no_textview"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center"
+        android:layout_marginBottom="8dp"
         android:layout_marginLeft="5dp"
         android:layout_marginRight="5dp"
-        android:layout_marginTop="10dp"
+        android:layout_marginTop="4dp"
         android:background="@drawable/tick_thing"
-        android:fontFamily="sans-serif-condensed"
+        android:fontFamily="sans-serif-medium"
         android:gravity="center"
-        android:textColor="@android:color/white"
+        android:minHeight="48dp"
+        android:paddingBottom="6dp"
+        android:paddingTop="6dp"
+        android:textColor="@color/text_primary"
         android:textSize="@dimen/keypad_top_text_size"
         tools:text="25.5 mmol/l" />
 
@@ -43,28 +47,28 @@
                 android:id="@+id/one_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/one"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/two_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/two"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/three_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/three"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -77,28 +81,28 @@
                 android:id="@+id/four_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/four"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/five_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/five"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/six_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/six"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
         </LinearLayout>
 
         <LinearLayout
@@ -111,28 +115,28 @@
                 android:id="@+id/seven_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/seven"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/eight_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/eight"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/nine_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/nine"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
         </LinearLayout>
 
@@ -146,28 +150,28 @@
                 android:id="@+id/star_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/mdot"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/zero_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/zero"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
 
             <Button
                 android:id="@+id/backspace_button"
                 style="@style/KeypadButton"
                 android:layout_width="0dp"
-                android:layout_height="wrap_content"
+                android:layout_height="match_parent"
                 android:layout_weight="1"
                 android:text="@string/backarrow"
-                android:textSize="20sp" />
+                android:textSize="22sp" />
         </LinearLayout>
 
     </LinearLayout>
@@ -177,95 +181,102 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
         android:layout_weight="0.05"
-        android:gravity="center_horizontal">
-
+        android:gravity="center_horizontal|center_vertical">
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_gravity="top|left|center_horizontal"
+            android:layout_gravity="center_vertical|start"
             android:layout_weight="1"
-            android:gravity="left"
+            android:gravity="start|center_vertical"
             android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/btnKeypadSpeak2"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="left"
-                android:background="@android:color/transparent"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="start|center_vertical"
+                android:background="@drawable/bg_icon_chip"
                 android:longClickable="false"
-                android:paddingEnd="5dp"
-                android:paddingStart="5dp"
-                android:scaleType="center"
+                android:padding="6dp"
+                android:scaleType="centerInside"
                 android:src="@android:drawable/ic_btn_speak_now"
+                android:tint="@color/accent_primary"
                 android:visibility="invisible" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_gravity="center_horizontal"
+            android:layout_gravity="center_horizontal|center_vertical"
             android:layout_weight="1"
             android:gravity="center_horizontal"
             android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/bloodtesttabbutton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:scaleType="centerCrop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:background="@drawable/bg_icon_chip"
+                android:padding="6dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_touch_app_white_48dp" />
 
             <ImageButton
                 android:id="@+id/carbstabbutton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:scaleType="centerCrop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:background="@drawable/bg_icon_chip"
+                android:padding="6dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_local_dining_white_48dp" />
 
             <ImageButton
                 android:id="@+id/insulintabbutton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:scaleType="centerCrop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:background="@drawable/bg_icon_chip"
+                android:padding="6dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_colorize_white_48dp" />
 
             <ImageButton
                 android:id="@+id/timetabbutton"
-                android:layout_width="36dp"
-                android:layout_height="36dp"
-                android:layout_marginLeft="2dp"
-                android:layout_marginRight="2dp"
-                android:scaleType="centerCrop"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_marginLeft="3dp"
+                android:layout_marginRight="3dp"
+                android:background="@drawable/bg_icon_chip"
+                android:padding="6dp"
+                android:scaleType="centerInside"
                 android:src="@drawable/ic_av_timer_white_36dp" />
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
-            android:layout_gravity="right"
+            android:layout_gravity="end|center_vertical"
             android:layout_weight="1"
-            android:gravity="right"
+            android:gravity="end|center_vertical"
             android:orientation="horizontal">
 
             <ImageButton
                 android:id="@+id/btnKeypadSpeak"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_gravity="right"
-                android:background="@android:color/transparent"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
+                android:layout_gravity="end|center_vertical"
+                android:background="@drawable/bg_icon_chip"
                 android:longClickable="false"
-                android:paddingEnd="5dp"
-                android:paddingStart="5dp"
-                android:scaleType="center"
-                android:src="@android:drawable/ic_btn_speak_now" />
+                android:padding="6dp"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_btn_speak_now"
+                android:tint="@color/accent_primary" />
 
         </LinearLayout>
 
@@ -276,9 +287,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_gravity="center_horizontal"
+        android:layout_marginTop="4dp"
         android:layout_weight="0.05"
-        android:visibility="gone"
-        android:gravity="center_horizontal">
+        android:gravity="center_horizontal"
+        android:visibility="gone">
 
         <Button
             android:id="@+id/multi_button1"

@@ -101,7 +101,8 @@ public class BindingAdapterUtils {
 
     @BindingAdapter(value = {"button_indicate"})
     public static void buttonIndicate(Button button, boolean set) {
-        button.setAlpha(set ? 0.5f : 1.0f);
+        button.setBackgroundResource(set ? R.drawable.bg_pill_button_active : R.drawable.bg_pill_button);
+        button.setAlpha(1.0f);
     }
 
 

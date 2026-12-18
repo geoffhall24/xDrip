@@ -2,58 +2,61 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:padding="10dp"
-    android:orientation="vertical">
+    android:orientation="vertical"
+    android:padding="16dp">
 
     <EditText
         android:id="@+id/treatment_note_edit_text"
+        style="@style/ModernEditText"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:gravity="top|start"
         android:inputType="textMultiLine"
-        android:linksClickable="false"
         android:lines="4"
-        android:minLines="2"
-        android:maxLines="5" />
+        android:linksClickable="false"
+        android:maxLines="5"
+        android:minLines="3" />
 
     <LinearLayout
-        android:orientation="horizontal"
         android:layout_width="match_parent"
-        android:layout_height="50dp"
-        android:layout_gravity="center_horizontal">
+        android:layout_height="52dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="12dp"
+        android:orientation="horizontal">
 
         <RelativeLayout
             android:layout_width="match_parent"
             android:layout_height="match_parent">
 
             <CheckBox
+                android:id="@+id/default_to_voice_input"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="@string/default_to_voice_input_next_time"
-                android:id="@+id/default_to_voice_input"
-                android:layout_gravity="center_horizontal|center_vertical"
-                android:onClick="noteDefaultMethodChanged"
+                android:layout_alignParentStart="true"
+                android:layout_centerVertical="true"
                 android:button="@null"
-                android:drawableRight="?android:attr/listChoiceIndicatorMultiple"
                 android:checked="false"
-                android:visibility="visible"
-                android:layout_alignParentBottom="true"
-                android:layout_alignParentStart="true" />
+                android:drawableRight="?android:attr/listChoiceIndicatorMultiple"
+                android:onClick="noteDefaultMethodChanged"
+                android:text="@string/default_to_voice_input_next_time"
+                android:textColor="@color/text_secondary"
+                android:visibility="visible" />
 
             <ImageButton
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
                 android:id="@+id/note_dialog_speak"
-                android:src="@android:drawable/ic_btn_speak_now"
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:layout_alignParentEnd="true"
+                android:layout_centerVertical="true"
+                android:background="@drawable/bg_icon_chip"
                 android:onClick="promptSpeechNoteInput"
-                android:gravity="right"
-                android:layout_gravity="right"
-                android:visibility="visible"
-                android:background="#8d636363"
-                android:layout_alignParentTop="true"
-                android:layout_alignParentEnd="true" />
+                android:padding="8dp"
+                android:scaleType="centerInside"
+                android:src="@android:drawable/ic_btn_speak_now"
+                android:tint="@color/accent_primary"
+                android:visibility="visible" />
 
         </RelativeLayout>
-
 
     </LinearLayout>
 
