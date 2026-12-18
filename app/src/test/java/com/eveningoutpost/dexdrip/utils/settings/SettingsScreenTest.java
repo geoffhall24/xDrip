@@ -598,7 +598,7 @@ public class SettingsScreenTest extends RobolectricTestWithConfig {
         driver.press(dialog, DialogInterface.BUTTON_NEUTRAL);
 
         // :: Verify
-        assertThat(store().getInt(HIGH_COLOUR, 0)).isEqualTo(0xFFFFBB33);
+        assertThat(store().getInt(HIGH_COLOUR, 0)).isEqualTo(0xFFF59E0B);
     }
 
     /**

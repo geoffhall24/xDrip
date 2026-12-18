@@ -743,7 +743,7 @@ public class MegaStatus extends FloatingLocaleActivityWithScreenshot {
                 viewHolder.spacer.setVisibility(View.GONE);
                 viewHolder.name.setText(row.value);
                 viewHolder.name.setGravity(Gravity.CENTER_HORIZONTAL);
-                viewHolder.name.setTextColor(Color.parseColor("#fff9c4"));
+                viewHolder.name.setTextColor(Color.parseColor("#38BDF8"));
             } else {
 
                 viewHolder.name.setText(row.name);

@@ -33,14 +33,14 @@
                     android:title="@string/glucose_values_and_lines">
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FFBB33"
+                        android:defaultValue="#F59E0B"
                         android:key="color_high_values"
                         android:title="@string/high_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#33B5E6"
+                        android:defaultValue="#38BDF8"
                         android:key="color_inrange_values"
                         android:title="@string/in_range_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -48,7 +48,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#C30909"
+                        android:defaultValue="#EF4444"
                         android:key="color_low_values"
                         android:title="@string/low_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -56,7 +56,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#ffffff"
+                        android:defaultValue="#F8FAFC"
                         android:key="color_bad_values"
                         android:title="@string/bad_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -64,7 +64,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#a0a0a0"
+                        android:defaultValue="#64748B"
                         android:key="color_filtered"
                         android:title="@string/filtered_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -80,14 +80,14 @@
                     android:key="xdrip_plus_display_textcolorset1"
                     android:title="@string/color_bg_values">
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FFBB33"
+                        android:defaultValue="#F59E0B"
                         android:key="color_high_bg_values"
                         android:title="@string/high_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FFFFFF"
+                        android:defaultValue="#F8FAFC"
                         android:key="color_inrange_bg_values"
                         android:title="@string/in_range_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -95,7 +95,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#C30909"
+                        android:defaultValue="#EF4444"
                         android:key="color_low_bg_values"
                         android:title="@string/low_glucose_values"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -103,7 +103,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#C30909"
+                        android:defaultValue="#EF4444"
                         android:key="color_low_predicted_critical_note"
                         android:title="@string/low_predicted_too_close_note"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -119,28 +119,28 @@
                     android:key="xdrip_plus_display_colorset2"
                     android:title="@string/treatments_prediction_curves">
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#77aa00"
+                        android:defaultValue="#10B981"
                         android:key="color_treatment"
                         android:title="@string/treatment_color"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#334400"
+                        android:defaultValue="#065F46"
                         android:key="color_treatment_dark"
                         android:title="@string/treatment_color_dark"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#AA66CC"
+                        android:defaultValue="#A78BFA"
                         android:key="color_predictive"
                         android:title="@string/predictive_color"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#7700aa"
+                        android:defaultValue="#6D28D9"
                         android:key="color_predictive_dark"
                         android:title="@string/predictive_color_dark"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -157,21 +157,21 @@
                     android:title="@string/average_and_target_lines">
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#558800"
+                        android:defaultValue="#22C55E"
                         android:key="color_average1_line"
                         android:title="@string/eight_hour_average_line"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#c56f9d"
+                        android:defaultValue="#EC4899"
                         android:key="color_average2_line"
                         android:title="@string/twenty_four_hour_average_line"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
                         app:colorpicker_selectNoneButtonText="@string/revert_to_default"
                         app:colorpicker_showHex="false" />
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#a4a409"
+                        android:defaultValue="#34D399"
                         android:key="color_target_line"
                         android:title="@string/glucose_target_line"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -188,7 +188,7 @@
                     android:title="@string/annotations_and_dots">
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FFFFFF"
+                        android:defaultValue="#F8FAFC"
                         android:key="color_calibration_dot_background"
                         android:title="@string/blood_test_background"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -196,7 +196,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FF4444"
+                        android:defaultValue="#EF4444"
                         android:key="color_calibration_dot_foreground"
                         android:title="@string/blood_test_foreground"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -204,7 +204,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#FFFFFF"
+                        android:defaultValue="#F8FAFC"
                         android:key="color_treatment_dot_background"
                         android:title="@string/treatment_background"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -212,7 +212,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#77aa00"
+                        android:defaultValue="#10B981"
                         android:key="color_treatment_dot_foreground"
                         android:title="@string/treatment_foreground"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -228,7 +228,7 @@
                     android:key="xdrip_plus_display_colorset5"
                     android:title="@string/backgrounds">
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#212121"
+                        android:defaultValue="#0B111A"
                         android:key="color_home_chart_background"
                         android:title="@string/main_chart_background"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"
@@ -244,7 +244,7 @@
                         app:colorpicker_showHex="false" />
 
                     <com.eveningoutpost.dexdrip.utilitymodels.ColorPicker
-                        android:defaultValue="#B3000000"
+                        android:defaultValue="#E60E1522"
                         android:key="color_widget_chart_background"
                         android:title="@string/widget_chart_background"
                         app:colorpicker_noneSelectedSummaryText="@string/default_color_selected"

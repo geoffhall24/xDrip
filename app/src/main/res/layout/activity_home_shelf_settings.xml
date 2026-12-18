@@ -8,88 +8,124 @@
         <variable name="home" type="com.eveningoutpost.dexdrip.Home" />
     </data>
 
-
-
     <LinearLayout
-        android:layout_width="wrap_content"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:background="@drawable/bg_dialog_surface"
+        android:minWidth="300dp"
         android:orientation="vertical"
-        android:padding="10dp">
-
+        android:padding="20dp">
 
         <Switch
             android:id="@+id/pswitch0"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`source_wizard`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`source_wizard`)}"
-            android:text="@string/source_wizard_button" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/source_wizard_button"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
+
         <Switch
             android:id="@+id/pswitch1"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`time_buttons`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`time_buttons`)}"
-            android:text="@string/show_time_buttons" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/show_time_buttons"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <Switch
             android:id="@+id/pswitch4"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`time_locked_always`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`time_locked_always`)}"
-            android:text="@string/locked_time_period_always_used" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/locked_time_period_always_used"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <Switch
             android:id="@+id/pswitch2"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`chart_preview`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`chart_preview`)}"
-            android:text="@string/show_chart_preview" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/show_chart_preview"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <Switch
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`collector_nano_status`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`collector_nano_status`)}"
-            android:text="@string/show_collector_status" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/show_collector_status"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <Switch
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:checked="@{safeUnbox(vs.included[`sensor_expiry`])}"
+            android:minHeight="44dp"
             android:onClick="@{() -> vs.ptoggle(`sensor_expiry`)}"
-            android:text="@string/show_sensor_expiry" />
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp"
+            android:text="@string/show_sensor_expiry"
+            android:textColor="@color/text_primary"
+            android:textSize="15sp" />
 
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:orientation="horizontal">
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingBottom="6dp"
+            android:paddingTop="6dp">
 
             <ImageButton
                 android:id="@+id/trendConfiguratorButton"
-                android:layout_width="75dp"
-                android:layout_height="25dp"
+                android:layout_width="40dp"
+                android:layout_height="40dp"
                 android:layout_gravity="center_vertical"
-                android:layout_weight="1"
-                android:background="@android:color/transparent"
+                android:layout_marginEnd="8dp"
+                android:background="@drawable/bg_icon_chip"
                 android:onClick="@{(v) -> home.showArrowConfigurator(v, safeUnbox(vs.included[`graphic_trend_arrow`]), false)}"
+                android:padding="8dp"
                 android:scaleType="fitCenter"
+                android:tint="@color/accent_primary"
                 app:showIfTrue="@{safeUnbox(vs.included[`graphic_trend_arrow`])}"
                 app:srcCompat="@drawable/ic_wrench_grey600_48dp" />
 
             <Switch
                 android:id="@+id/pswitch3"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:checked="@{safeUnbox(vs.included[`graphic_trend_arrow`])}"
+                android:minHeight="44dp"
                 android:onCheckedChanged="@{(v, result) -> home.showArrowConfigurator(v, false, true)}"
                 android:onClick="@{() -> vs.ptoggle(`graphic_trend_arrow`)}"
-                android:text="@string/show_graphical_trend_arrow" />
-
-
+                android:text="@string/show_graphical_trend_arrow"
+                android:textColor="@color/text_primary"
+                android:textSize="15sp" />
 
         </LinearLayout>
 
@@ -97,14 +133,12 @@
             android:id="@+id/trendArrowSpinner"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_margin="10dp"
+            android:layout_marginTop="8dp"
+            android:background="@drawable/bg_edittext"
             android:entries="@array/TrendArrows"
-            android:selection="@{home.arrowSelectionCurrent}"
-            app:showIfTrue="@{safeUnbox(vs.included[`arrow_configurator`])}"
             android:onItemSelected="@{(a,b,c,d) -> home.arrowSelectionChanged(a,b,c,d)}"
-            android:layout_weight="1" />
-
-
+            android:selection="@{home.arrowSelectionCurrent}"
+            app:showIfTrue="@{safeUnbox(vs.included[`arrow_configurator`])}" />
 
     </LinearLayout>
 

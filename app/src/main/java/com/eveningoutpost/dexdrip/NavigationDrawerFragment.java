@@ -142,7 +142,7 @@ public class NavigationDrawerFragment extends Fragment {
         try {
             mDrawerListView.setAdapter(new ArrayAdapter<String>(
                     actionBar.getThemedContext(),
-                    android.R.layout.simple_list_item_activated_1,
+                    R.layout.nav_drawer_item,
                     android.R.id.text1,
                     menu_options
             ));
@@ -151,7 +151,7 @@ public class NavigationDrawerFragment extends Fragment {
             try {
                 mDrawerListView.setAdapter(new ArrayAdapter<String>(
                         getActivity().getActionBar().getThemedContext(),
-                        android.R.layout.simple_list_item_activated_1,
+                        R.layout.nav_drawer_item,
                         android.R.id.text1,
                         menu_options
                 ));
