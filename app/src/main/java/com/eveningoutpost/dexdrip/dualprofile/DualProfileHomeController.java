@@ -56,6 +56,13 @@ public class DualProfileHomeController {
     private TextView bothP1Meta;
     private FuturisticGlucoseChartView bothP1Chart;
 
+    private View recBanner;
+    private TextView recTitle;
+    private TextView recCount;
+    private TextView recBody;
+    private Button recBtnDone;
+    private Button recBtnAck;
+
     private TextView bothP2Name;
     private TextView bothP2Bg;
     private TextView bothP2Meta;
@@ -73,6 +80,13 @@ public class DualProfileHomeController {
         btnSecondary = activity.findViewById(R.id.dp_btn_secondary);
         btnBoth = activity.findViewById(R.id.dp_btn_both);
         btnSettings = activity.findViewById(R.id.dp_btn_settings);
+
+        recBanner = activity.findViewById(R.id.dp_rec_banner);
+        recTitle = activity.findViewById(R.id.dp_rec_title);
+        recCount = activity.findViewById(R.id.dp_rec_count);
+        recBody = activity.findViewById(R.id.dp_rec_body);
+        recBtnDone = activity.findViewById(R.id.dp_rec_btn_done);
+        recBtnAck = activity.findViewById(R.id.dp_rec_btn_ack);
 
         primaryContainer = activity.findViewById(R.id.dp_primary_container);
         legacyChart = activity.findViewById(R.id.chart);
@@ -119,7 +133,7 @@ public class DualProfileHomeController {
 
         View secLogBtn = activity.findViewById(R.id.dp_sec_btn_log);
         if (secLogBtn != null) {
-            secLogBtn.setOnClickListener(v -> showSecondaryTreatmentDialog());
+            secLogBtn.setOnClickListener(v -> ModernTreatmentDialog.show(activity, 2, null, this::refresh));
         }
         View secSnoozeBtn = activity.findViewById(R.id.dp_sec_btn_snooze);
         if (secSnoozeBtn != null) {
@@ -222,6 +236,54 @@ public class DualProfileHomeController {
         } else if (mode == DualProfileManager.MODE_BOTH) {
             bindBothPanel(p1Name, p1Points, p1Markers, p1Low, p1High, p1Target, p1Accent,
                     p2Name, p2Snap, p2Low, p2High, p2Target, p2Accent, mmol);
+        }
+
+        bindRecommendationBanner();
+    }
+
+    private void bindRecommendationBanner() {
+        if (recBanner == null) return;
+        List<DualProfileManager.CareRecommendation> pending = DualProfileManager.loadPendingRecommendations(activity);
+        if (pending.isEmpty()) {
+            recBanner.setVisibility(View.GONE);
+            return;
+        }
+        DualProfileManager.CareRecommendation top = pending.get(0);
+        recBanner.setVisibility(View.VISIBLE);
+
+        boolean urgent = "urgent".equalsIgnoreCase(top.priority);
+        if (recTitle != null) {
+            recTitle.setText((urgent ? "URGENT · " : "") + top.childName + " — From " + top.senderName);
+            recTitle.setTextColor(Color.parseColor(urgent ? "#FB7185" : "#38BDF8"));
+        }
+        if (recCount != null) {
+            recCount.setText(pending.size() > 1 ? ("+" + (pending.size() - 1) + " more") : minutesAgo(top.createdAt));
+        }
+        StringBuilder dose = new StringBuilder();
+        if (top.recommendedInsulin > 0) {
+            dose.append(String.format(Locale.US, "Bolus %.2fU", top.recommendedInsulin));
+        }
+        if (top.recommendedCarbs > 0) {
+            if (dose.length() > 0) dose.append(" + ");
+            dose.append(Math.round(top.recommendedCarbs)).append("g carbs");
+        }
+        if (recBody != null) {
+            recBody.setText(top.message + (dose.length() > 0 ? "  [" + dose + "]" : ""));
+        }
+        if (recBtnDone != null) {
+            recBtnDone.setText(dose.length() > 0 ? "Done & Log" : "Done");
+            recBtnDone.setOnClickListener(v -> DualProfileManager.acknowledgeRecommendation(
+                    activity, top, "completed", true, (ok, msg) -> {
+                        Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
+                        refresh();
+                    }));
+        }
+        if (recBtnAck != null) {
+            recBtnAck.setOnClickListener(v -> DualProfileManager.acknowledgeRecommendation(
+                    activity, top, "acknowledged", false, (ok, msg) -> {
+                        Toast.makeText(activity, msg, Toast.LENGTH_SHORT).show();
+                        refresh();
+                    }));
         }
     }
 

@@ -485,7 +485,17 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
             insulins = InsulinManager.getDefaultInstance();
 
         this.btnSpeak = (ImageButton) findViewById(R.id.btnTreatment);
-        btnSpeak.setOnClickListener(v -> promptTextInput());
+        btnSpeak.setOnClickListener(v -> com.eveningoutpost.dexdrip.dualprofile.ModernTreatmentDialog.show(
+                this,
+                1,
+                this::promptTextInput,
+                () -> {
+                    reset_viewport = true;
+                    updateCurrentBgInfo("modern treatment");
+                    if (dualProfileController != null) {
+                        dualProfileController.refresh();
+                    }
+                }));
         btnSpeak.setOnLongClickListener(v -> {
             promptSpeechInput();
             return true;

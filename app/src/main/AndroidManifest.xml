@@ -952,6 +952,9 @@
         <receiver
             android:name=".dualprofile.DualProfileSnoozeReceiver"
             android:exported="false" />
+        <receiver
+            android:name=".dualprofile.DualProfileRecommendationReceiver"
+            android:exported="false" />
 
         <service
             android:name=".watch.thinjam.BlueJayService"
