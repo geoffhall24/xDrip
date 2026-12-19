@@ -945,6 +945,13 @@
             android:configChanges="orientation|screenSize"
             android:label="BlueJay Admin"
             android:launchMode="singleTask" />
+        <activity
+            android:name=".dualprofile.DualProfileSettingsActivity"
+            android:label="Dual-Profile Settings" />
+
+        <receiver
+            android:name=".dualprofile.DualProfileSnoozeReceiver"
+            android:exported="false" />
 
         <service
             android:name=".watch.thinjam.BlueJayService"

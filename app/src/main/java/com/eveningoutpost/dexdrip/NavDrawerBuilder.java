@@ -148,6 +148,9 @@ public class NavDrawerBuilder {
             this.nav_drawer_intents.add(new Intent(context, BGHistory.class));
         }
 
+        this.nav_drawer_options.add("Dual Profile Settings");
+        this.nav_drawer_intents.add(new Intent(context, com.eveningoutpost.dexdrip.dualprofile.DualProfileSettingsActivity.class));
+
         this.nav_drawer_options.add(context.getString(R.string.settings));
         this.nav_drawer_intents.add(new Intent(context, Preferences.class));
     }

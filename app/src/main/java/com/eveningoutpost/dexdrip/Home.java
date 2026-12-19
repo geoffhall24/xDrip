@@ -245,6 +245,7 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
     private BroadcastReceiver newDataReceiver;
     private BroadcastReceiver statusReceiver;
     public LineChartView chart;
+    private com.eveningoutpost.dexdrip.dualprofile.DualProfileHomeController dualProfileController;
     private ImageButton btnSpeak;
     private ImageButton btnNote;
     private ImageButton btnApprove;
@@ -405,6 +406,7 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
 
         Toolbar mToolbar = (Toolbar) findViewById(R.id.my_toolbar);
         setSupportActionBar(mToolbar);
+        dualProfileController = new com.eveningoutpost.dexdrip.dualprofile.DualProfileHomeController(this);
 
         final Home home = this;
         mToolbar.setLongClickable(true);
@@ -1953,6 +1955,10 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
         activityVisible = true;
         updateCurrentBgInfo("generic on resume");
         updateHealthInfo("generic on resume");
+        if (dualProfileController != null) {
+            dualProfileController.refresh();
+            dualProfileController.triggerBackgroundSync();
+        }
 
         NFControl.initNFC(this, false);
 
@@ -2473,6 +2479,9 @@ public class Home extends ActivityWithMenu implements ActivityCompat.OnRequestPe
             // TODO above reset viewport thing seems defunct now
         }
         setupCharts(source);
+        if (dualProfileController != null) {
+            dualProfileController.refresh();
+        }
         initializeGraphicTrendArrow();
         final TextView notificationText = (TextView) findViewById(R.id.notices);
         final TextView lowPredictText = (TextView) findViewById(R.id.lowpredict);
