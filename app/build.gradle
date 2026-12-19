@@ -207,6 +207,13 @@ android {
             // the defaultConfig block instead. You still need to create this flavor.
             // Otherwise, all variants use the "dev" flavor configurations.
         }
+
+        family {
+            applicationIdSuffix ".family"
+            versionNameSuffix "-family"
+            manifestPlaceholders = ['appAuthRedirectScheme': 'xdripfamily',
+                                    appId: 'com.eveningoutpost.dexdrip.family']
+        }
     }
     namespace 'com.eveningoutpost.dexdrip'
     buildFeatures {

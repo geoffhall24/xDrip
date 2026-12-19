@@ -99,6 +99,11 @@ android {
             // the defaultConfig block instead. You still need to create this flavor.
             // Otherwise, all variants use the "dev" flavor configurations.
         }
+
+        family {
+            applicationIdSuffix ".family"
+            versionNameSuffix "-family"
+        }
     }
     namespace 'com.eveningoutpost.dexdrip'
     buildFeatures {
